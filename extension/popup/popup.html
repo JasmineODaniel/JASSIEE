@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Summarizer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img" focusable="false">
+          <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 3a3.25 3.25 0 0 1 2.84 4.83 4.75 4.75 0 0 1 1.94 3.82v2.6a.75.75 0 0 1-1.5 0v-2.6a3.25 3.25 0 0 0-6.5 0v2.6a.75.75 0 0 1-1.5 0v-2.6a4.75 4.75 0 0 1 1.94-3.82A3.25 3.25 0 0 1 12 5Z"></path>
+        </svg>
+      </span>
+      <span>JASSIE</span>
+    </div>
+  </header>
+
+  <div class="vline-left"></div>
+  <div class="vline-right"></div>
+
+  <div class="main-container">
+    <div class="content-wrapper">
+
+      <div class="card">
+        <div class="page-label">Current page</div>
+        <div class="page-title" id="page-title">Loading...</div>
+
+        <button id="summarizeBtn">Summarize Page</button>
+
+        <div id="loading" class="hidden">
+          <div class="spinner"></div>
+          <span>Summarizing...</span>
+        </div>
+
+        <div id="output" class="output-area hidden"></div>
+
+        <div id="error" class="error-box hidden"></div>
+
+        <button id="resetBtn" class="secondary hidden">Clear</button>
+        <button id="copyBtn" class="copy hidden">Copy Summary</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
