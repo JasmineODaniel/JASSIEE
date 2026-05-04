@@ -2,6 +2,15 @@
 
 Local Chrome extension that extracts article text, summarizes it with AI, and shows a structured result in a popup.
 
+## Features
+- Extracts readable content from the active webpage (Mozilla Readability + fallback selectors)
+- Sends page content to an AI model through a secure local backend
+- Displays structured summary output with key insights and reading-time format
+- Shows loading and error states in the popup
+- Caches summaries per URL using `chrome.storage.local`
+- Supports clearing cached summary and copying summary text
+- Optionally highlights key phrases on the page after summarization
+
 ## Project Structure
 ```txt
 ai-summarizer/
@@ -27,15 +36,36 @@ ai-summarizer/
 ```
 
 ## Setup Instructions
-1. Go to `ai-summarizer/backend`.
-2. Run `npm install`.
-3. Create `backend/.env`:
+1. Open a terminal on your machine.
+2. Change directory to the backend folder:
+```bash
+cd c:\Users\HP\Desktop\JASSIE\ai-summarizer\backend
+```
+3. Install backend dependencies:
+```bash
+npm install
+```
+4. Create a file named `.env` inside:
+`c:\Users\HP\Desktop\JASSIE\ai-summarizer\backend`
+with this content:
 ```env
 GROQ_API_KEY=your_real_api_key_here
 PORT=5000
 ```
-4. Start backend: `node index.js`
-5. In Chrome, open `chrome://extensions`, enable Developer mode, click Load unpacked, and select `ai-summarizer/extension`.
+5. Start the backend server:
+```bash
+node index.js
+```
+6. Confirm backend is running:
+- Terminal should print: `Backend running on http://localhost:5000`
+- Optional check in browser: `http://localhost:5000/health` should return `{"ok":true}`
+7. Open Chrome and go to:
+`chrome://extensions`
+8. Enable **Developer mode** (top-right).
+9. Click **Load unpacked**.
+10. Select this exact folder:
+`c:\Users\HP\Desktop\JASSIE\ai-summarizer\extension`
+11. Open any article page, click the extension icon, then click **Summarize Page**.
 
 ## Architecture Explanation
 - Popup (`popup/popup.js`) gets current tab text.
