@@ -72,6 +72,7 @@ summarizeBtn.addEventListener('click', async () => {
 
   show("loading");
   summarizeBtn.disabled = true;
+  summarizeBtn.classList.add("is-busy");
 
   try {
     const extractResponse = await sendTabMessage(tab.id, { action: "getText" });
@@ -110,6 +111,7 @@ summarizeBtn.addEventListener('click', async () => {
     show("error");
   } finally {
     summarizeBtn.disabled = false;
+    summarizeBtn.classList.remove("is-busy");
   }
 });
 
@@ -124,10 +126,10 @@ resetBtn.addEventListener('click', async () => {
 
 copyBtn.addEventListener('click', async () => {
   await navigator.clipboard.writeText(output.innerText);
-  copyBtn.textContent = "Copied";
+  copyBtn.textContent = "copied";
 
   setTimeout(() => {
-    copyBtn.textContent = "Copy Summary";
+    copyBtn.textContent = "copy";
   }, 2000);
 });
 
@@ -155,7 +157,7 @@ function injectAndRetry(tabId, payload) {
     chrome.scripting.executeScript(
       {
         target: { tabId },
-        files: ["scripts/content.js"]
+        files: ["scripts/vendor/Readability.js", "scripts/content.js"]
       },
       () => {
         if (chrome.runtime.lastError) {
