@@ -39,8 +39,14 @@
 
         <div id="error" class="error-box hidden"></div>
 
-        <button id="resetBtn" class="secondary hidden">Clear</button>
-        <button id="copyBtn" class="copy hidden">Copy Summary</button>
+        <div class="action-row">
+          <button id="copyBtn" class="copy hidden" type="button">copy</button>
+          <button id="resetBtn" class="secondary hidden" type="button" aria-label="Clear summary">
+            <svg viewBox="0 0 448 512" role="img" focusable="false" aria-hidden="true">
+              <path d="M135.2 17.7C140.6 7.1 151.4 0 163.2 0H284.8c11.8 0 22.6 7.1 28 17.7L328 48H432c8.8 0 16 7.2 16 16s-7.2 16-16 16H416V432c0 44.2-35.8 80-80 80H112c-44.2 0-80-35.8-80-80V80H16C7.2 80 0 72.8 0 64S7.2 48 16 48H120l15.2-30.3zM64 80V432c0 26.5 21.5 48 48 48H336c26.5 0 48-21.5 48-48V80H64zm96 64c8.8 0 16 7.2 16 16V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V160c0-8.8 7.2-16 16-16zm128 0c8.8 0 16 7.2 16 16V400c0 8.8-7.2 16-16 16s-16-7.2-16-16V160c0-8.8 7.2-16 16-16z"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
     </div>

@@ -1,6 +1,4 @@
 const BACKEND_URL = "http://localhost:5000/summarize";
-const CACHE_LIMIT_MS = 60 * 1000;
-const requestTimestamps = new Map();
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (!isValidSummarizeMessage(request, sender)) {
@@ -32,13 +30,6 @@ async function handleSummarize(text) {
   if (trimmed.length < 50) {
     throw new Error("Not enough content to summarize.");
   }
-
-  const now = Date.now();
-  const lastCall = requestTimestamps.get("local_backend");
-  if (lastCall && now - lastCall < CACHE_LIMIT_MS) {
-    throw new Error("Please wait before making another request.");
-  }
-  requestTimestamps.set("local_backend", now);
 
   const response = await fetch(BACKEND_URL, {
     method: "POST",

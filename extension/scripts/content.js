@@ -12,6 +12,11 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 });
 
 function extractReadableContent() {
+  const readabilityText = extractWithReadability();
+  if (readabilityText.length > 200) {
+    return cleanText(readabilityText).slice(0, 6000);
+  }
+
   const selectors = [
     "article",
     "main",
@@ -36,6 +41,17 @@ function extractReadableContent() {
   }
 
   return cleanText(content).slice(0, 6000);
+}
+
+function extractWithReadability() {
+  try {
+    if (typeof Readability === "undefined") return "";
+    const clonedDoc = document.cloneNode(true);
+    const parsed = new Readability(clonedDoc).parse();
+    return parsed?.textContent || "";
+  } catch {
+    return "";
+  }
 }
 
 function cleanText(text) {
