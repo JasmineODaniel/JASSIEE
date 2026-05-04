@@ -6,7 +6,7 @@ Local Chrome extension that extracts article text, summarizes it with AI, and sh
 - Extracts readable content from the active webpage (Mozilla Readability + fallback selectors)
 - Sends page content to an AI model through a secure local backend
 - Displays structured summary output with key insights and reading-time format
-- Shows loading and error states in the popup
+- Shows loading and error states in the popup 
 - Caches summaries per URL using `chrome.storage.local`
 - Supports clearing cached summary and copying summary text
 - Optionally highlights key phrases on the page after summarization
