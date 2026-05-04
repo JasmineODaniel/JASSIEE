@@ -9,9 +9,10 @@ const MIN_INPUT_CHARS = 50;
 
 app.use(cors({ origin: '*' }));
 app.use(express.json({ limit: '1mb' }));
+app.get('/health', (req, res) => res.json({ ok: true }));
 
 function buildPrompt(text) {
-    return `Summarize this webpage content in the exact format below:
+    return `Summarize this webpage content in the exact format below.
 
 SUMMARY:
 - point 1
@@ -65,7 +66,7 @@ app.post('/summarize', async (req, res) => {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error?.message || 'Groq API error');
+            throw new Error(data.error?.message || `Groq API error (${response.status})`);
         }
 
         const summary = data?.choices?.[0]?.message?.content;
@@ -75,8 +76,17 @@ app.post('/summarize', async (req, res) => {
         res.json({ summary });
 
     } catch (error) {
+        const msg = (error?.message || '').toLowerCase();
+        let clientError = error.message || 'AI failed to process';
+        if (msg.includes('fetch failed')) {
+            clientError = 'Backend could not reach Groq API. Check internet/firewall and try again.';
+        } else if (msg.includes('timed out')) {
+            clientError = 'Groq request timed out. Try again.';
+        } else if (msg.includes('unauthorized') || msg.includes('401')) {
+            clientError = 'Invalid GROQ_API_KEY. Update backend .env and restart server.';
+        }
         console.error('Summarization error:', error.message);
-        res.status(500).json({ error: error.message || 'AI failed to process' });
+        res.status(500).json({ error: clientError });
     }
 });
 
